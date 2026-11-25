@@ -21,6 +21,7 @@
 #pragma once
 
 #include "rawspeedconfig.h"
+#include "SymbolDef.h"
 #include "adt/Array1DRef.h"
 #include "adt/Array2DRef.h"
 #include "adt/Bit.h"
@@ -49,7 +50,7 @@ enum class DEBUG_PRIO {
   EXTRA = 0x10000
 };
 
-void writeLog(DEBUG_PRIO priority, const char* format, ...)
+RAWSPEED_API void writeLog(DEBUG_PRIO priority, const char* format, ...)
     __attribute__((format(printf, 2, 3)));
 
 inline void copyPixelsImpl(Array1DRef<std::byte> dest,
